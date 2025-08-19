@@ -40,6 +40,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
+
 // ✅ Register function
 export const register = async (req, res) => {
   try {
@@ -117,5 +118,16 @@ export const login = async (req, res) => {
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+};
+
+
+// new code here
+export const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find({}, "-password"); // don't send password
+    res.json(users);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching users" });
   }
 };
